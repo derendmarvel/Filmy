@@ -1,8 +1,8 @@
 {
   "default-configuration": "Release",
   "configurations": [
-    "Debug",
-    "Release",
+    { "name": "Debug", "file": { "anchor": "Filmy", "relative-path": "Secrets.xcconfig" } },
+    { "name": "Release", "file": { "anchor": "Filmy", "relative-path": "Secrets.xcconfig" } },
   ],
   "localizations": {
     "development": "en",
@@ -11,7 +11,22 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "Filmy", "target-membership": [ "Filmy" ] },
+    { "path": ".gitignore", "target-membership": [ "Filmy/resources" ] },
+    {
+      "kind": "folder",
+      "path": "Filmy",
+      "target-membership": [
+        "Filmy",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Filmy",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    },
     { "kind": "folder", "path": "FilmyTests", "target-membership": [ "FilmyTests" ] },
     { "kind": "folder", "path": "FilmyUITests", "target-membership": [ "FilmyUITests" ] },
     {
@@ -43,11 +58,12 @@
         "DEVELOPMENT_TEAM": "66M6DFCL2S",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Filmy/Info.plist",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
-        "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "IPHONEOS_DEPLOYMENT_TARGET": "17.0",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",
